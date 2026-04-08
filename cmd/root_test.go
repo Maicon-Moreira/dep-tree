@@ -12,6 +12,7 @@ import (
 	"github.com/gabotechs/dep-tree/internal/language"
 	"github.com/gabotechs/dep-tree/internal/python"
 	"github.com/gabotechs/dep-tree/internal/rust"
+	"github.com/gabotechs/dep-tree/internal/swift"
 	"github.com/stretchr/testify/require"
 
 	"github.com/gabotechs/dep-tree/internal/utils"
@@ -162,6 +163,11 @@ func TestInferLang(t *testing.T) {
 			Name:     "unrelated files",
 			Files:    []string{"foo.py", "foo.pdf"},
 			Expected: &python.Language{},
+		},
+		{
+			Name:     "swift files",
+			Files:    []string{"foo.swift", "bar.swift", "baz.py"},
+			Expected: &swift.Language{},
 		},
 		{
 			Name:  "no match",

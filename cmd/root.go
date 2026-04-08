@@ -15,6 +15,7 @@ import (
 	"github.com/gabotechs/dep-tree/internal/language"
 	"github.com/gabotechs/dep-tree/internal/python"
 	"github.com/gabotechs/dep-tree/internal/rust"
+	"github.com/gabotechs/dep-tree/internal/swift"
 	"github.com/gabotechs/dep-tree/internal/utils"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
@@ -141,6 +142,7 @@ func inferLang(files []string, cfg *config.Config) (language.Language, error) {
 		python int
 		rust   int
 		golang int
+		swift  int
 		dummy  int
 	}{}
 	top := struct {
@@ -173,6 +175,12 @@ func inferLang(files []string, cfg *config.Config) (language.Language, error) {
 				top.v = score.golang
 				top.lang = "golang"
 			}
+		case utils.EndsWith(file, swift.Extensions):
+			score.swift += 1
+			if score.swift > top.v {
+				top.v = score.swift
+				top.lang = "swift"
+			}
 		case utils.EndsWith(file, dummy.Extensions):
 			score.dummy += 1
 			if score.dummy > top.v {
@@ -193,6 +201,8 @@ func inferLang(files []string, cfg *config.Config) (language.Language, error) {
 		return python.MakePythonLanguage(&cfg.Python)
 	case "golang":
 		return golang.NewLanguage(files[0], &cfg.Golang)
+	case "swift":
+		return swift.MakeSwiftLanguage()
 	case "dummy":
 		return &dummy.Language{}, nil
 	default:
